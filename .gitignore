@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+outputs/
+public_tasks/
+memory.json
+*.tmp
+.venv/
