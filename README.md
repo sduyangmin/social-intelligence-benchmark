@@ -171,17 +171,22 @@ python3 run_bench.py run --harness mock --modules <你的模块名>
 2. `counts.missing_pred == 0` 且 `counts.error_pred == 0`（如有报错可在同目录 `predictions.jsonl` 的 `error` 字段定位）；
 3. `overall_metrics` 与 `subset_metrics` 已正确产出预期指标。
 
-首次拉取仓库时先克隆并切出自己的开发分支，本地自检通过后**向 `main` 提 Pull Request**（`main` 分支受保护，PR 会自动触发 GitHub Actions CI 检查并经代码审查后合并）：
+首次接入时采用 **Fork + Pull Request** 流程（无需申请仓库写权限；`main` 分支受保护，PR 会自动触发 GitHub Actions CI 检查并经代码审查后合并）：
+
+1. 打开主仓库 https://github.com/sduyangmin/social-intelligence-benchmark ，点击右上角 **Fork** 将仓库复制到你自己的 GitHub 账号下。
+2. 克隆**你自己账号下 Fork 出来的仓库**，切出分支开发并在本地自检通过后推送：
 
 ```bash
-git clone https://github.com/sduyangmin/social-intelligence-benchmark.git
+git clone https://github.com/<你的GitHub用户名>/social-intelligence-benchmark.git
 cd social-intelligence-benchmark
-git checkout -b feat/<你的模块名>                          # 1. 从 main 切出个人分支（如 feat/psych201）
-# ... 修改 tasks/<你的文件>.py 并跑通上方 mock 自检后：
+git checkout -b feat/<你的模块名>                          # 1. 切出开发分支（如 feat/psych201）
+# ... 修改 tasks/<你的文件>.py 并跑通上方 mock 本地自检后：
 git add tasks/<你的文件>.py                                # 若测试集较小且允许公开，也可 git add data/<你的模块名>/（单文件勿超 100MB）
 git commit -m "feat(<你的模块名>): complete benchmark module"
-git push -u origin feat/<你的模块名>                      # 2. 推送分支并在 GitHub 页面点击 Compare & pull request
+git push -u origin feat/<你的模块名>                      # 2. 推送到你自己的 Fork 仓库
 ```
+
+3. 打开你 Fork 仓库的 GitHub 页面，点击提示条中的 **Compare & pull request**（或 **Contribute → Open pull request**），向 `sduyangmin/social-intelligence-benchmark` 的 `main` 分支发起合并请求即可。
 
 ---
 
